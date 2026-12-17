@@ -181,7 +181,7 @@
     if (topic === 'mix') topic = Object.keys(AB.TOPICS)[Math.floor(Math.random() * 4)];
     const p = AB.makeProblem(topic, level); state.practice = p;
     const fmtd = p.sol.input;
-    const how = p.sol.kind === 'inequality' ? 'Жауапты <code>x &gt; 3</code> немесе <code>(3; +∞)</code> түрінде жазыңыз.' : p.sol.kind === 'system' ? 'Жауапты <code>(2; 3)</code> немесе <code>x = 2, y = 3</code> түрінде жазыңыз.' : 'Түбірлерді жазыңыз: <code>x = 3</code> немесе <code>2; −5</code>. Түбірі жоқ болса — «жоқ».';
+    const how = p.sol.kind === 'inequality' ? 'Жауапты <code>x &gt; 3</code> немесе <code>(3; +∞)</code> түрінде жазыңыз.' : p.sol.kind === 'system' ? 'Жауапты <code>(2; 3)</code> немесе <code>x = 2, y = 3</code> түрінде жазыңыз.' : p.topic === 'linear' ? 'Жауапты <code>x = 3</code> түрінде жазыңыз.' : 'Түбірлерді жазыңыз: <code>x = 3</code> немесе <code>2; −5</code>. Түбірі жоқ болса — «жоқ».';
     add('bot', '<div class="task"><div class="th"><span>🎯 ' + AB.TOPICS[topic] + '</span><span class="lvl">Деңгей ' + ['A', 'B', 'C'][level - 1] + ' ' + '■'.repeat(level) + '□'.repeat(3 - level) + '</span></div><div class="tb"><div class="q">' + fmtd + '</div><p style="text-align:center;font-size:13px;color:var(--mute)">' + how + '</p><div class="actions" style="justify-content:center"><button data-act="hint">💡 Кеңес</button><button data-act="show">👁 Шешімін көрсету</button><button data-act="next">⏭ Басқа есеп</button><button data-act="stop">■ Тоқтату</button></div></div></div>');
   }
   function checkPractice(text) {
