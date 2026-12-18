@@ -92,6 +92,8 @@
     if (state.practice && /кеңес|подсказ|көмектес|қиналып/i.test(text) && !/[=<>]/.test(text)) return hint();   // жаттығу кезінде кеңес сұрау
     if (state.practice && looksLikeAnswer(text) && !/[a-z]\s*[\^²]/i.test(text)) return checkPractice(text);
     const u = AB.understand(text);
+    const off = !u.math && ['practice', 'solve', 'simplify', 'factor'].includes(u.intent) ? AB.outOfScope(text) : null;
+    if (off) return reply('<div class="fb bad"><b>Бұл тақырып әзірге қамтылмаған: ' + off + '</b>Мен 7–9-сынып алгебрасындағы теңдеулерді, теңсіздіктерді және теңдеулер жүйесін шешемін, солар бойынша жаттығу беремін.</div>' + aiPanel(u));
     try {
       switch (u.intent) {
         case 'solve': case 'simplify': case 'factor': {
